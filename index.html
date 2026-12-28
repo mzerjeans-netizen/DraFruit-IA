@@ -1,0 +1,71 @@
+index.html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DraFruit IA - Studio vidéo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0912;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#171321;border-bottom:1px solid #49345d}
+.logo{font-size:25px;font-weight:bold;color:#bd75ff}
+main{max-width:850px;margin:auto;padding:24px 18px}
+h1{font-size:28px}
+p{color:#b8afc5}
+.carte{background:#171321;border:1px solid #49345d;border-radius:16px;padding:20px;margin-top:22px}
+label{display:block;margin:18px 0 8px}
+textarea,select{width:100%;background:#0d0b15;color:white;border:1px solid #49345d;border-radius:10px;padding:14px;font-size:15px}
+textarea{height:130px}
+button{background:#963de0;color:white;border:0;border-radius:10px;padding:15px;width:100%;margin-top:18px;font-size:16px;font-weight:bold}
+#resultat{margin-top:20px}
+</style>
+</head>
+<body>
+<header><div class="logo">✦ DraFruit IA</div></header>
+<main>
+<h1>Bienvenue dans ton studio IA !</h1>
+<p>Transforme tes idées en histoires vidéo.</p>
+<div class="carte">
+<h2>🎬 Créer une vidéo</h2>
+<label>Décris ton histoire</label>
+<textarea id="histoire" placeholder="Exemple : Une pomme découvre un pouvoir magique..."></textarea>
+<label>Style de la vidéo</label>
+<select id="style">
+<option>Animation 3D</option>
+<option>Dessin animé</option>
+<option>Film réaliste</option>
+<option>Cinéma fantastique</option>
+</select>
+<label>Format de la vidéo</label>
+<select id="format">
+<option>Vertical 9:16 - TikTok</option>
+<option>Horizontal 16:9 - YouTube</option>
+<option>Carré 1:1</option>
+</select>
+<button onclick="preparer()">Préparer ma vidéo ✨</button>
+<div id="resultat"></div>
+</div>
+</main>
+<script>
+function preparer(){
+let histoire=document.getElementById("histoire").value.trim();
+if(!histoire){
+alert("Écris d'abord ton histoire !");
+return;
+}
+let style=document.getElementById("style").value;
+let format=document.getElementById("format").value;
+let texte="Crée une vidéo en "+style+", au format "+format+". Histoire : "+histoire+". Garde les personnages cohérents dans toutes les scènes.";
+document.getElementById("resultat").innerHTML="<h3>Ton idée est prête !</h3><textarea id='monTexte' readonly></textarea><button onclick='copier()'>Copier le texte</button>";
+document.getElementById("monTexte").value=texte;
+}
+function copier(){
+let zone=document.getElementById("monTexte");
+zone.select();
+document.execCommand("copy");
+alert("Texte copié !");
+}
+</script>
+</body>
+</html>
